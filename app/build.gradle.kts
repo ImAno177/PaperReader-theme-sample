@@ -12,7 +12,7 @@ require(paperReaderHostSigner.matches(Regex("[0-9a-fA-F]{64}")))
 
 android {
     namespace = "dev.paperreader.extensions.sample.theme"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
 
     defaultConfig {
         applicationId = "dev.paperreader.extensions.sample.theme"
@@ -41,4 +41,5 @@ kotlin {
 
 dependencies {
     implementation("dev.paperreader:extension-api:0.2.0")
+    testImplementation("junit:junit:4.13.2")
 }

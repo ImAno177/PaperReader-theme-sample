@@ -7,7 +7,7 @@ extension supplies no executable UI code.
 
 ## Build
 
-Requires JDK 21, Android Platform 37.0, Build-Tools 36.1.0, and a PaperReader
+Requires JDK 21, Android Platform 37.1, Build-Tools 36.1.0, and a PaperReader
 checkout containing `:extension-api`. The SDK dependency is
 `dev.paperreader:extension-api:0.2.0`; API 1 hosts are incompatible.
 
@@ -19,7 +19,12 @@ Set `PAPERREADER_SDK_PATH` to the host checkout, then run:
   testDebugUnitTest lintDebug assembleDebug
 ```
 
-CI pins the SDK to `f5ab91e089798c0c81b1c53a6e1579d45008241f`.
+The unit tests check that every host semantic icon has one valid path asset and
+that text colors keep a 4.5:1 contrast ratio in both palettes.
+
+CI runs on manual dispatch and pins the host SDK commit in
+[`android.yml`](.github/workflows/android.yml). The Gradle, Android Gradle Plugin,
+and Kotlin versions must match that host commit, because the composite build loads both.
 The APK is `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Test with a local host
